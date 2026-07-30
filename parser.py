@@ -1,3 +1,5 @@
+
+
 def extract_snps(file_name):
     """
     Reads in a .vcf file, skips metadata, parses the file and extracts only the true SNPs.
@@ -13,7 +15,9 @@ def extract_snps(file_name):
 
                 line = line.strip() #strips away any spaces or \n or tabs at the start or end
 
-                chop_str = line.split('\t') #split the string up by the \t that seperate the items. Makes it into list of each column
+                chop_str = line.split('\t') #split the string up by the \t that seperate the items. Makes each column into an element in a list.
+
+                info = getInfo(chop_str[7]) #sends the element that holds the INFO column 
 
                 core_data =  [chop_str[0], chop_str[1], chop_str[3], chop_str[4]] #grabs only core 4 items from data row. (CHROM,POS,REF,ALT)
 
@@ -27,7 +31,34 @@ def extract_snps(file_name):
 
         return snps
 
+
+def getInfo(info_col):
+    """"
+    Parses out the INFO column and inputs elements into dictionary
+    """
+    info = info_col.split(';')
+
+    inf_dict = {}
+
+    for x in info:
+
+        if '=' in x :
+
+            key_val = x.split('=')
+            inf_dict.update( {key_val[0] : key_val[1]} )
+            #add key_val[0] and [1] into a dictionary 
+
+        else:
+
+            inf_dict.update( {x : '.'})
+
+
+    return inf_dict
+
+
 if __name__ == "__main__":
+
+    
 
     my_data = extract_snps('example.vcf')
     print(my_data)
