@@ -1,4 +1,4 @@
-
+import os
 
 def extract_snps(file_name):
     """
@@ -58,10 +58,18 @@ def getInfo(info_col):
 
 if __name__ == "__main__":
 
-    
+    #following code is needed in order for debugger to run succesfully bc VScode cant see where example.vcf is unless full file path is given
 
-    my_data = extract_snps('example.vcf')
+    script_directory = os.path.dirname(__file__) #gets the path to the current file without the actual file (parser.py) at the end
+    
+    absolute_file_path = os.path.join(script_directory, 'example.vcf') #joins the file path that went to py file to the vcf file
+
+    my_data = extract_snps(absolute_file_path) #send absolute file path into function
+
     print(my_data)
+
+
+
 
 
 
