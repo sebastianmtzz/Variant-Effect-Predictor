@@ -17,14 +17,32 @@ def extract_snps(file_name):
 
                 chop_str = line.split('\t') #split the string up by the \t that seperate the items. Makes each column into an element in a list.
 
-                info = getInfo(chop_str[7]) #sends the element that holds the INFO column 
+               #retrieve data from parsed string and save as variables
+                ref = chop_str[3] 
+                alt = chop_str[4]
 
-                core_data =  [chop_str[0], chop_str[1], chop_str[3], chop_str[4]] #grabs only core 4 items from data row. (CHROM,POS,REF,ALT)
+                if ( len(ref) == 1 and ref != '.' ) and ( len(alt) == 1 and alt != '.' ): #checks to see if the length of the mutation is 1 (means its a SNP)
+
+                    info = get_info(chop_str[7]) #sends the element that holds the INFO column and returns all INFO into key value pairs as dict.
+
+                    chrom = chop_str[0]
+                    pos = chop_str[1]
+
+                    core_data = { #dictionary that holds core elements of a SNP in key value pairs
+
+                        'CHROM' : chrom,
+                        'POS' : pos,
+                        'REF' : ref,
+                        'ALT' : alt
+
+                    }
+
+                    core_data.update(info)#add the info dictionary that you made onto the dictionary
+
+                    snps.append(core_data) #if the mutation is a SNP, then add it to the snps list. snps is a list of dictionaries
 
 
-                if ( len(core_data[2]) == 1 and core_data[2] != '.' ) and ( len(core_data[3]) == 1 and core_data[3] != '.' ): #checks to see if the length of the mutation is 1 (means its a SNP)
 
-                    snps.append(core_data) #if the mutation is a SNP, then add it to the snps list.
 
 
         
@@ -32,7 +50,7 @@ def extract_snps(file_name):
         return snps
 
 
-def getInfo(info_col):
+def get_info(info_col):
     """"
     Parses out the INFO column and inputs elements into dictionary
     """
@@ -53,9 +71,10 @@ def getInfo(info_col):
             inf_dict.update( {x : '.'})
 
 
-    return inf_dict
+    return inf_dict#returns a dictionary 
 
 
+#"bouncer" makes sure that code wont run everytime you import it into something, only will run if the main file you send  in terminal is parser.py
 if __name__ == "__main__":
 
     #following code is needed in order for debugger to run succesfully bc VScode cant see where example.vcf is unless full file path is given
