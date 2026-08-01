@@ -1,4 +1,5 @@
 import os
+import pandas as pd
 
 def extract_snps(file_name):
     """
@@ -74,6 +75,16 @@ def get_info(info_col):
     return inf_dict#returns a dictionary 
 
 
+def data_frame(dict):
+    """
+    EXPLAIN
+    """
+    df = pd.DataFrame(dict)
+    
+
+
+
+
 #"bouncer" makes sure that code wont run everytime you import it into something, only will run if the main file you send  in terminal is parser.py
 if __name__ == "__main__":
 
@@ -84,6 +95,8 @@ if __name__ == "__main__":
     absolute_file_path = os.path.join(script_directory, 'example.vcf') #joins the file path that went to py file to the vcf file
 
     my_data = extract_snps(absolute_file_path) #send absolute file path into function
+
+    data_frame(my_data)
 
     print(my_data)
 
