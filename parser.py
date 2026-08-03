@@ -1,5 +1,4 @@
 import os
-import pandas as pd
 
 def extract_snps(file_name):
     """
@@ -12,11 +11,9 @@ def extract_snps(file_name):
 
         for line in file: #loops through each line in file
 
-            if line[0] != '#': #checks if the line is metadata, only goes through if it ISNT metadata
+            if not line.startswith('#'): #checks if the line is metadata, only goes through if it ISNT metadata
 
-                line = line.strip() #strips away any spaces or \n or tabs at the start or end
-
-                chop_str = line.split('\t') #split the string up by the \t that seperate the items. Makes each column into an element in a list.
+                chop_str = line.strip().split('\t') #strips away any spaces or \n or tabs at the start or end AND split the string up by the \t that seperate the items. Makes each column into an element in a list
 
                #retrieve data from parsed string and save as variables
                 ref = chop_str[3] 
@@ -55,32 +52,32 @@ def get_info(info_col):
     """"
     Parses out the INFO column and inputs elements into dictionary
     """
+
+    #Guard clause: if info_col is empty, return an empty dictionary
+    if info_col == '.':
+        return {}
+    
     info = info_col.split(';')
 
     inf_dict = {}
 
     for x in info:
 
-        if '=' in x :
+        if '=' in x : #if there is an equals sign in the element (DP=2)
 
-            key_val = x.split('=')
-            inf_dict.update( {key_val[0] : key_val[1]} )
-            #add key_val[0] and [1] into a dictionary 
+            k , v = x.split('=',1) #split up k=DP,v=2
+            inf_dict[k] = v #add as a key value pair to dict, 'DP:2'
+             
 
-        else:
+        else:#if theres no = sign (DP)
 
-            inf_dict.update( {x : '.'})
+            inf_dict[x] = None #add to dict as None, 'DP : None'
 
 
     return inf_dict#returns a dictionary 
 
 
-def data_frame(dict):
-    """
-    EXPLAIN
-    """
-    df = pd.DataFrame(dict)
-    
+
 
 
 
@@ -96,7 +93,6 @@ if __name__ == "__main__":
 
     my_data = extract_snps(absolute_file_path) #send absolute file path into function
 
-    data_frame(my_data)
 
     print(my_data)
 
