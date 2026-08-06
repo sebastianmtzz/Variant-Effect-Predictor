@@ -1,5 +1,6 @@
 import pandas as pd
 from parser import extract_snps
+import requests as rq
 import os
 
 
@@ -19,6 +20,18 @@ def clean_data(dict):
 
     
     return df
+
+def fetch_variant_data():
+    """
+    EXPLAIN
+    """
+    parms = {
+
+        'q' :
+
+    }
+    response = rq.get("http://myvariant.info/v1/query",params=)
+    data = response.json()
 
 
 if __name__ == "__main__":
